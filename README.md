@@ -124,8 +124,8 @@ Las dependencias están **fijadas** en [`pyproject.toml`](pyproject.toml) (con `
 |---|---|---|
 | Sistema | macOS con **Apple Silicon** (M1+) | Windows 10/11 o Linux x86-64 |
 | Python | 3.10 – 3.13 | 3.10 – 3.13 |
-| Memoria | 16 GB RAM recomendados | GPU NVIDIA con **≥ 8 GB VRAM** recomendada (estimación, sin medir); en CPU funciona pero tarda minutos por frase |
-| Disco | ~5 GB libres para el modelo y la caché | ~10 GB libres (PyTorch + modelo) |
+| Memoria | **Medido:** pico de 12,3 GB de memoria unificada al sintetizar → 16 GB recomendados (con 8 GB puede usar swap) | GPU NVIDIA con **≥ 8 GB VRAM** (estimado: pesos bf16 ≈ 4,5 GB + activaciones). En CPU: unos 9 GB de RAM (estimado, el modelo se carga en float32) y minutos por frase |
+| Disco | **Medido:** modelo 2,2 GB + entorno Python 0,7 GB ≈ **3 GB** | Modelo 4,5 GB (medido en Hugging Face) + entorno: PyTorch CPU ≈ 2 GB, con CUDA ≈ 6 GB (estimado) → **≈ 7 GB CPU / ≈ 11 GB con GPU** |
 | Extra | `ffmpeg` (solo para convertir tu grabación) | `ffmpeg` (ídem) |
 
 Mac con procesador Intel: no hay MLX; usa `--backend torch` en CPU (muy lento).
