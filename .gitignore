@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+# Voces y salidas: nunca al repo
+refs/
+salidas/
+out/
+*.wav
+*.mp3
+*.flac
+*.m4a
+!tests/fixtures/*.wav

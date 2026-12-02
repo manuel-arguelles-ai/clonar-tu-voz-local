@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clonar-tu-voz-local"
+version = "0.1.0"
+description = "Clone your own voice 100% locally (Qwen3-TTS) on macOS Apple Silicon, Windows and Linux. Clona tu voz sin enviarla a ningún servidor."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "soundfile>=0.12"]
+
+[project.optional-dependencies]
+# macOS con Apple Silicon (M1 o posterior): backend MLX
+mac = ["mlx-audio==0.4.1; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+# Windows / Linux: backend PyTorch (oficial de Qwen). Ver README para CUDA.
+torch = ["qwen-tts==0.1.1", "torch>=2.4", "torchaudio>=2.4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+clonar-voz = "clonar_voz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

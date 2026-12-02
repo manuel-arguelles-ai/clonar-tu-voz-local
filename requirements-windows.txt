@@ -1,0 +1,4 @@
+# Windows (y Linux). Python 3.10–3.13.
+# Para GPU NVIDIA instala ANTES torch con CUDA (ver README, sección Windows):
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+-e .[torch]
